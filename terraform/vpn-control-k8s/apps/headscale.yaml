@@ -28,7 +28,7 @@ spec:
   template:
     metadata:
       annotations:
-        devsh.eu/headscale-config-revision: "2026-11-15-01"
+        devsh.eu/headscale-config-revision: "2026-12-07-01"
       labels:
         app.kubernetes.io/name: headscale
     spec:
@@ -37,7 +37,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: headscale
-          image: docker.io/headscale/headscale:v0.28.0
+          image: docker.io/headscale/headscale:v0.29.8
           args:
             - serve
           env:

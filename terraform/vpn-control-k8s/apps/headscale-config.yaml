@@ -35,7 +35,11 @@ data:
       update_frequency: 3h
 
     disable_check_updates: true
-    ephemeral_node_inactivity_timeout: 30m
+
+    node:
+      expiry: 180d
+      ephemeral:
+        inactivity_timeout: 30m
 
     database:
       type: sqlite
@@ -82,7 +86,6 @@ data:
       issuer: https://auth.devsh.eu/application/o/headscale/
       client_id: headscale
       client_secret_path: /run/secrets/headscale-oidc/client_secret
-      expiry: 180d
       use_expiry_from_token: false
       scope: ["openid", "profile", "email", "groups"]
       email_verified_required: false
@@ -94,8 +97,6 @@ data:
 
     logtail:
       enabled: false
-
-    randomize_client_port: false
 
     taildrop:
       enabled: true
